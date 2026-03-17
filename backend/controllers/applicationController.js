@@ -1,5 +1,7 @@
 const Application = require("../models/Application");
 const Project = require("../models/Project");
+const { createNotification } = require("./notificationController")
+const { logActivity } = require("../utils/activityLogger");
 
 exports.applyToProject = async (req, res) => {
     try {
@@ -31,6 +33,13 @@ exports.applyToProject = async (req, res) => {
             applicant: req.user._id,
             message,
         });
+        await logActivity(
+            projectId,
+            req.user._id,
+            "PROJECT_APPLIED",
+            "User applied to join the project"
+        );
+
 
         res.status(201).json({
             message: "Application submitted successfully ✅",
@@ -82,6 +91,11 @@ exports.updateApplicationStatus = async (req, res) => {
                 project.members.push(application.applicant);
                 await project.save();
             }
+            await createNotification(
+                application.applicant,
+                "Your application was accepted!",
+                `/projects/${application.project}`
+            );
         }
 
         res.status(200).json({

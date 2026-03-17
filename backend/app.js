@@ -5,7 +5,8 @@ const cors = require("cors");
 const authRoutes = require("./routes/authRoutes");
 const projectRoutes = require("./routes/projectRoutes");
 const applicationRoutes = require("./routes/applicationRoutes");
-
+const taskRoutes = require("./routes/taskRoutes");
+const fileRoutes = require("./routes/fileRoutes");
 const app = express();
 app.use(cors());
 //Allows frontend to call backend Api
@@ -17,6 +18,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api", applicationRoutes);
-
+app.use("/api", taskRoutes);
+app.use("/api", fileRoutes);
 module.exports = app;
 //Makes app useable in other routes
